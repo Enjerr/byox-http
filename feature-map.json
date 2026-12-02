@@ -1,0 +1,18 @@
+{
+  "repo": "byox-http",
+  "purpose": "Build-Your-Own-HTTP: Raw TCP HTTP/1.1 parser, response serializer, dynamic router, middleware chain, CLI & Route Inspector UI",
+  "verificationCommand": "node scripts/run-guardrails.ts && node --test tests/*.test.ts",
+  "uiRoutes": [
+    { "path": "/", "description": "HTTP Route Inspector & Live Request Tester", "selectors": ["#route-list", "#metrics-box"] },
+    { "path": "/api/routes", "description": "Registered routes list", "selectors": [] },
+    { "path": "/api/metrics", "description": "Request telemetry metrics", "selectors": [] },
+    { "path": "/api/echo", "description": "POST echo endpoint", "selectors": [] },
+    { "path": "/api/items/:id", "description": "Dynamic parameterized item endpoint", "selectors": [] }
+  ],
+  "features": [
+    { "id": "http-parser", "name": "Raw HTTP/1.1 Request Parser", "module": "src/core/parser.ts", "entrypoint": "parseHttpRequest", "tests": "tests/core.test.ts" },
+    { "id": "http-serializer", "name": "Raw HTTP/1.1 Response Serializer", "module": "src/core/serializer.ts", "entrypoint": "serializeHttpResponse", "tests": "tests/core.test.ts" },
+    { "id": "http-router", "name": "Dynamic Path Router & Middleware Engine", "module": "src/core/router.ts", "entrypoint": "HttpRouter", "tests": "tests/core.test.ts" },
+    { "id": "tcp-adapter", "name": "Raw node:net TCP Socket HTTP Adapter", "module": "src/adapters/tcp-server.ts", "entrypoint": "TcpHttpServer", "tests": "tests/tcp-integration.test.ts" }
+  ]
+}
